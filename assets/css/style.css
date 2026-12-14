@@ -858,3 +858,286 @@ a.project-card:focus-visible{
   .contact-panel{ padding: 28px 20px; }
   .contact-list a{ padding: 14px; }
 }
+
+/* ---------------------------------------------------------------------
+   Projects Grid & Visual Thumbnails
+   --------------------------------------------------------------------- */
+@media (min-width: 780px){
+  .project-list{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .project-card--wide{
+    grid-column: 1 / -1;
+  }
+}
+
+.project-card{
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+a.project-card{
+  display: flex;
+  flex-direction: column;
+}
+.project-card--wide .project-body,
+.project-card:not(.project-card--has-thumb) .project-body{
+  padding: 34px;
+}
+.project-card--has-thumb .project-body{
+  padding: 26px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.project-card--has-thumb h3{
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.project-card--has-thumb .project-open{
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.project-thumb{
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+.project-thumb img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 360ms cubic-bezier(.4,0,.2,1);
+}
+a.project-card:hover .project-thumb img,
+a.project-card:focus-visible .project-thumb img{
+  transform: scale(1.03);
+}
+
+@media (max-width: 480px){
+  .project-card--has-thumb .project-body{ padding: 20px; }
+  .project-card--wide .project-body{ padding: 22px 20px; }
+}
+
+/* ---------------------------------------------------------------------
+   Project Detail Pages (projects/*.html)
+   --------------------------------------------------------------------- */
+.project-detail-main{
+  padding-top: 112px;
+  padding-bottom: 64px;
+}
+.back-bar{
+  margin-bottom: 28px;
+}
+.back-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--seal);
+  padding: 8px 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  transition: border-color var(--transition), transform var(--transition);
+}
+.back-link:hover{
+  border-color: var(--seal);
+  transform: translateX(-2px);
+}
+
+.detail-hero{
+  padding: 0 0 44px;
+  border-top: none;
+}
+.detail-hero h1{
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 16px 0 16px;
+}
+.detail-subtitle{
+  color: var(--text-soft);
+  font-size: 1.12rem;
+  max-width: 66ch;
+  margin: 0 0 32px;
+}
+.detail-cover{
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 16 / 9;
+  background: var(--bg-raised);
+  margin-bottom: 28px;
+}
+.detail-cover img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.specs-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+.spec-item{
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.spec-label{
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--seal);
+  margin-bottom: 5px;
+}
+.spec-value{
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.detail-section{
+  padding: 48px 0;
+  border-top: 1px solid var(--rule);
+}
+.detail-section h2{
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  font-weight: 600;
+  margin: 0 0 22px;
+}
+.detail-prose p{
+  color: var(--text-soft);
+  font-size: 1.04rem;
+  max-width: 72ch;
+  margin: 0 0 16px;
+}
+.detail-prose p:last-child{ margin-bottom: 0; }
+
+.detail-features-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 740px){
+  .detail-features-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+.detail-feature-card{
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.detail-num{
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--seal);
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 8px;
+}
+.detail-feature-card h3{
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.detail-feature-card p{
+  color: var(--text-soft);
+  font-size: 0.96rem;
+  margin: 0;
+}
+
+.detail-two-col{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 820px){
+  .detail-two-col{ grid-template-columns: 1fr 1fr; }
+}
+.detail-panel{
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+.detail-panel h2{
+  font-size: 1.35rem;
+  margin-bottom: 16px;
+}
+.detail-bullets{
+  display: grid;
+  gap: 12px;
+}
+.detail-bullets li{
+  position: relative;
+  padding-left: 20px;
+  color: var(--text-soft);
+  font-size: 0.96rem;
+}
+.detail-bullets li::before{
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--seal);
+}
+
+.detail-pager{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding-top: 36px;
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 680px){
+  .detail-pager{ grid-template-columns: 1fr 1fr; }
+}
+.pager-link{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: border-color var(--transition), transform var(--transition);
+}
+.pager-link:hover{
+  border-color: var(--seal);
+  transform: translateY(-2px);
+}
+.pager-next{ text-align: right; }
+.pager-dir{
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--seal);
+}
+.pager-title{
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}

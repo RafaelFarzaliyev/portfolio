@@ -222,24 +222,37 @@
       var bullets = (proj.bullets || []).map(function (b) {
         return "<li>" + escapeHtml(b) + "</li>";
       }).join("");
-      // Same rule as certificates: item.link (external URL) wins, otherwise item.file
-      // (a filename inside assets/projects/). Neither set -> plain, non-interactive card.
-      var rawHref = proj.link ? proj.link : (proj.file ? "assets/projects/" + proj.file : "");
+      // Priority: internal detail page (same tab) -> external link (new tab) -> file.
+      var isInternalPage = Boolean(proj.page);
+      var rawHref = proj.page ? proj.page : (proj.link ? proj.link : (proj.file ? "assets/projects/" + proj.file : ""));
       var href = isSafeUrl(rawHref) ? rawHref : "";
       var tag = href ? "a" : "div";
-      var openAttrs = href ? ' href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer"' : "";
+      var openAttrs = "";
+      if (href) {
+        openAttrs = isInternalPage
+          ? ' href="' + escapeAttr(href) + '"'
+          : ' href="' + escapeAttr(href) + '" target="_blank" rel="noopener noreferrer"';
+      }
       var openLabel = (content.projects && content.projects.open) || "";
       var openHint = href
         ? '<span class="project-open">' + CERT_OPEN_ICON + '<span>' + escapeHtml(openLabel) + '</span></span>'
         : "";
+      var imgSrc = (proj.image && isSafeUrl(proj.image)) ? proj.image : "";
+      var thumbHtml = imgSrc
+        ? '<div class="project-thumb"><img src="' + escapeAttr(imgSrc) + '" alt="' + escapeAttr(proj.itemTitle) + '" loading="lazy"></div>'
+        : "";
+      var cardClass = "project-card" + (imgSrc ? " project-card--has-thumb" : " project-card--wide");
       return (
-        "<" + tag + ' class="project-card"' + openAttrs + ">" +
-          '<span class="clause">' + escapeHtml(proj.tagline) + '</span>' +
-          '<h3>' + escapeHtml(proj.itemTitle) + '</h3>' +
-          '<p>' + escapeHtml(proj.description) + '</p>' +
-          '<div class="project-tags">' + tags + '</div>' +
-          '<ul>' + bullets + '</ul>' +
-          openHint +
+        "<" + tag + ' class="' + cardClass + '"' + openAttrs + ">" +
+          thumbHtml +
+          '<div class="project-body">' +
+            '<span class="clause">' + escapeHtml(proj.tagline) + '</span>' +
+            '<h3>' + escapeHtml(proj.itemTitle) + '</h3>' +
+            '<p>' + escapeHtml(proj.description) + '</p>' +
+            '<div class="project-tags">' + tags + '</div>' +
+            '<ul>' + bullets + '</ul>' +
+            openHint +
+          '</div>' +
         "</" + tag + ">"
       );
     });

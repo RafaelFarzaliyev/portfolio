@@ -223,6 +223,94 @@ window.SITE_CONTENT = {
       "open": "Layihəyə bax",
       "items": [
         {
+          "id": "legaldesk",
+          "tagline": "Chrome Genişlənməsi · v1.2.4",
+          "itemTitle": "LegalDesk — e-Məhkəmə Köməkçisi",
+          "description": "e-Məhkəmə bildirişlərini toplayıb iş profillərinə, qərarlara, müddətlərə, iclaslara və xatırlatmalara çevirən lokal-öncəlikli Chrome genişlənməsi.",
+          "image": "./assets/images/projects/legaldesk.jpg",
+          "tags": [
+            "Chrome MV3",
+            "JavaScript",
+            "IndexedDB",
+            "AES-256-GCM",
+            "e-Məhkəmə"
+          ],
+          "bullets": [
+            "Case Manager, Case Radar və 8 tablı iş profili (case.html) ilə bütün məhkəmə proseslərini vahid lokal bazada idarə edir.",
+            "AES-256-GCM şifrələmə, File System Access API ilə lokal sənəd arxivi və Gmail OAuth xatırlatmaları təqdim edir.",
+            "282+ avtomatlaşdırılmış test (Node/jsdom) və ikili tema (Açıq/Tünd) ilə vahid dizayn sisteminə malikdir."
+          ],
+          "page": "./projects/legaldesk.html",
+          "link": "",
+          "file": ""
+        },
+        {
+          "id": "normacheck",
+          "tagline": "Masaüstü Tətbiq · v0.7.3",
+          "itemTitle": "NormaCheck — İstinad Yoxlayıcısı",
+          "description": "Hüquqi sənədlərdəki qanun və maddə istinadlarını lokal SQLite bazasına qarşı deterministik qaydalarla yoxlayan masaüstü proqram.",
+          "image": "./assets/images/projects/normacheck.jpg",
+          "tags": [
+            "Python",
+            "PySide6",
+            "SQLite",
+            "PDF/DOCX Parser",
+            "e-Qanun"
+          ],
+          "bullets": [
+            "Maddə → hissə → bənd strukturunu PDF, DOCX, MD və HTML sənədlərdən çıxarıb ilkin baxışla təsdiqləyir.",
+            "45 rəsmi mənbə giriş nöqtəsini (20 e-Qanun məcəlləsi, rəsmi PDF/HTML və kataloqlar) SHA-256 ilə izləyir.",
+            "LLM və bulud asılılığı olmadan tam lokal işləyir; 143 avtomatlaşdırılmış testlə yoxlanılıb."
+          ],
+          "page": "./projects/normacheck.html",
+          "link": "",
+          "file": ""
+        },
+        {
+          "id": "contract-checker",
+          "tagline": "Lokal Veb Tətbiq & EXE · v4.5.3",
+          "itemTitle": "Müqavilə Yoxlayıcı (Contract Checker)",
+          "description": "Azərbaycan və ikidilli müqavilələri göndərməzdən əvvəl analiz edən, Word şərhləri və izlənən dəyişikliklər yazan lokal hüquqi nəzarət sistemi.",
+          "image": "./assets/images/projects/contract-checker.jpg",
+          "tags": [
+            "Python",
+            "Flask",
+            "OOXML / DOCX",
+            "OCR",
+            "Playbook Engine"
+          ],
+          "bullets": [
+            "Məcburi müddəaları, bənd nömrələməsini, VÖEN/IBAN/SWIFT rekvizitlərini, cədvəl hesablarını və ikidilli uyğunluğu yoxlayır.",
+            "Tapıntıları birbaşa Word şərhi (w:comment) və təhlükəsiz izlənən dəyişiklik (w:del / w:ins) kimi ixrac edir.",
+            "Kodsuz şirkət qaydaları (Playbook), ~84 min sözlük orfoqrafiya modulu (BETA) və lokal OCR dəstəyi təqdim edir."
+          ],
+          "page": "./projects/contract-checker.html",
+          "link": "",
+          "file": ""
+        },
+        {
+          "id": "iddia-hazirlayici",
+          "tagline": "Lokal Veb Tətbiq & EXE · v1.3.0",
+          "itemTitle": "İddia Ərizəsi Hazırlayıcı",
+          "description": "Mülki iddia ərizələrini 9 bölməli forma, canlı A4 önbaxış, fakt-sübut matrisi və maliyyə hesablamaları ilə tərtib edən lokal tətbiq.",
+          "image": "./assets/images/projects/iddia-hazirlayici.jpg",
+          "tags": [
+            "Python",
+            "Flask",
+            "python-docx",
+            "PDF Export",
+            "Hüquqi Hesablama"
+          ],
+          "bullets": [
+            "9 bölməli strukturlaşdırılmış forma, canlı A4 önbaxış və iş növü şablonları (borc, əmək, icarə, nikah və s.) təqdim edir.",
+            "Fakt–sübut matrisi, 12 bəndlik prosessual yoxlama, faiz/cərimə və dövlət rüsumu hesablamalarını avtomatlaşdırır.",
+            "Word (.docx), PDF və tam paket (.zip) formatlarında ixrac edir; 112 pytest testi ilə doğrulanıb."
+          ],
+          "page": "./projects/iddia-hazirlayici.html",
+          "link": "",
+          "file": ""
+        },
+        {
           "tagline": "Təsisçi və Kontent Yaradıcısı",
           "itemTitle": "\"Saniyəlik Hüquq\"",
           "description": "Legal Design prinsiplərindən istifadə edərək mürəkkəb hüquqi mövzuları sadə, anlaşılan və vizual formada təqdim edirəm.",
@@ -492,6 +580,94 @@ window.SITE_CONTENT = {
       "title": "Projects",
       "open": "View project",
       "items": [
+        {
+          "id": "legaldesk",
+          "tagline": "Chrome Extension · v1.2.4",
+          "itemTitle": "LegalDesk — e-Court Case Assistant",
+          "description": "Local-first Chrome extension that collects e-Məhkəmə notifications and turns them into structured case profiles, decisions, deadlines, hearings, and reminders.",
+          "image": "./assets/images/projects/legaldesk.jpg",
+          "tags": [
+            "Chrome MV3",
+            "JavaScript",
+            "IndexedDB",
+            "AES-256-GCM",
+            "e-Məhkəmə"
+          ],
+          "bullets": [
+            "Manages court workflows in a local IndexedDB store with Case Manager, Case Radar, and an 8-tab case detail view.",
+            "Provides AES-256-GCM encryption for sensitive notes, local document archiving via File System Access API, and Gmail OAuth reminders.",
+            "Built with a unified dual-theme (Light/Dark) design system and verified by 282+ automated Node/jsdom tests."
+          ],
+          "page": "./projects/legaldesk.html",
+          "link": "",
+          "file": ""
+        },
+        {
+          "id": "normacheck",
+          "tagline": "Desktop Application · v0.7.3",
+          "itemTitle": "NormaCheck — Legal Citation Verifier",
+          "description": "Deterministic desktop application that verifies statutory and article citations in legal documents against a user-confirmed local SQLite legal database.",
+          "image": "./assets/images/projects/normacheck.jpg",
+          "tags": [
+            "Python",
+            "PySide6",
+            "SQLite",
+            "PDF/DOCX Parser",
+            "e-Qanun"
+          ],
+          "bullets": [
+            "Extracts Article → Part → Item hierarchy from PDF, DOCX, MD, and HTML files with mandatory pre-import preview.",
+            "Monitors 45 official entry points (20 e-Qanun codes, official PDFs/HTML, and government catalogs) using SHA-256 checksums.",
+            "Runs 100% locally with zero LLM or cloud dependency; backed by 143 automated tests."
+          ],
+          "page": "./projects/normacheck.html",
+          "link": "",
+          "file": ""
+        },
+        {
+          "id": "contract-checker",
+          "tagline": "Local Web App & EXE · v4.5.3",
+          "itemTitle": "Contract Checker (Müqavilə Yoxlayıcı)",
+          "description": "Local contract review suite for Azerbaijani and bilingual agreements, exporting findings directly as Word comments and tracked changes.",
+          "image": "./assets/images/projects/contract-checker.jpg",
+          "tags": [
+            "Python",
+            "Flask",
+            "OOXML / DOCX",
+            "OCR",
+            "Playbook Engine"
+          ],
+          "bullets": [
+            "Audits mandatory clauses, numbering, Tax ID/IBAN/SWIFT details, table math, and bilingual consistency.",
+            "Writes findings directly into .docx files as Word comments and safe, re-verified tracked changes.",
+            "Includes a no-code corporate Playbook engine, an ~84k-word Azerbaijani spellchecker (BETA), and local OCR support."
+          ],
+          "page": "./projects/contract-checker.html",
+          "link": "",
+          "file": ""
+        },
+        {
+          "id": "iddia-hazirlayici",
+          "tagline": "Local Web App & EXE · v1.3.0",
+          "itemTitle": "Claim Statement Builder (İddia Hazırlayıcı)",
+          "description": "Local civil claim drafting application featuring a 9-section form, live A4 preview, fact–evidence matrix, and automated financial calculations.",
+          "image": "./assets/images/projects/iddia-hazirlayici.jpg",
+          "tags": [
+            "Python",
+            "Flask",
+            "python-docx",
+            "PDF Export",
+            "Legal Math"
+          ],
+          "bullets": [
+            "Guides drafting with a 9-part structured form, live A4 preview, and templates for debt, labor, lease, and family claims.",
+            "Automates fact–evidence linking, 12-point procedural checks, interest/penalty math, and state fee calculations.",
+            "Exports to Word (.docx), PDF, and full filing bundles (.zip); verified by 112 pytest tests."
+          ],
+          "page": "./projects/iddia-hazirlayici.html",
+          "link": "",
+          "file": ""
+        },
         {
           "tagline": "Founder & Content Creator",
           "itemTitle": "Saniyəlik Hüquq",
