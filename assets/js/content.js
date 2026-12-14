@@ -198,6 +198,22 @@ window.SITE_CONTENT = {
           "description": "Azərbaycan Dəmir Yollarının Hüquq departamentində Yay təcrübə proqramı çərçivəsində uğurlu fəaliyyətə görə sertifikatla təltif edilmişəm.",
           "link": "",
           "file": "ADY_sertifikat.pdf"
+        },
+        {
+          "seal": "VANDERBILT",
+          "title": "Hüquq Xidmətləri üçün Generativ Süni İntellekt üzrə Giriş Kursu",
+          "issuer": "Vanderbilt Universiteti (Coursera) · 25 noyabr 2026",
+          "description": "Vanderbilt Universiteti tərəfindən hazırlanmış və Coursera platforması üzərindən təqdim olunan \"Generative AI for Legal Services Primer\" onlayn kursunu uğurla başa vurduğuna görə təltif edilmişdir.",
+          "link": "https://coursera.org/verify/0R985UCQ442X",
+          "file": ""
+        },
+        {
+          "seal": "CoE HELP",
+          "title": "Süni İntellekt və İnsan Hüquqları",
+          "issuer": "Avropa Şurası HELP Proqramı · 1 dekabr 2026",
+          "description": "Avropa Şurasının Hüquqşünaslar üçün İnsan Hüquqları Təhsili (HELP) platformasında \"Artificial Intelligence and Human Rights\" onlayn kursunu uğurla tamamladığına görə verilmişdir.",
+          "link": "https://help.elearning.ext.coe.int/admin/tool/certificate/index.php?code=5311226282RF",
+          "file": ""
         }
       ]
     },
@@ -452,6 +468,22 @@ window.SITE_CONTENT = {
           "description": "Awarded for successful activity within the Summer Internship Program in the Legal Department of Azerbaijan Railways.",
           "link": "",
           "file": "ADY_sertifikat.pdf"
+        },
+        {
+          "seal": "VANDERBILT",
+          "title": "Generative AI for Legal Services Primer",
+          "issuer": "Vanderbilt University (Coursera) · November 25, 2026",
+          "description": "Successfully completed the online course \"Generative AI for Legal Services Primer,\" authorized by Vanderbilt University and offered through Coursera.",
+          "link": "https://coursera.org/verify/0R985UCQ442X",
+          "file": ""
+        },
+        {
+          "seal": "CoE HELP",
+          "title": "Artificial Intelligence and Human Rights",
+          "issuer": "Council of Europe HELP Programme · December 1, 2026",
+          "description": "Successfully completed the 6-hour online self-learning course \"Artificial Intelligence and Human Rights\" on the Council of Europe HELP eLearning Platform.",
+          "link": "https://help.elearning.ext.coe.int/admin/tool/certificate/index.php?code=5311226282RF",
+          "file": ""
         }
       ]
     },
