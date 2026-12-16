@@ -1,22 +1,21 @@
 /* Rəfael Fərzəliyev — Portfolio interactions
-   - Theme toggle (persisted in localStorage)
+   - Theme toggle (persisted in localStorage, zero-FOUC via theme-init.js)
    - Language toggle AZ/EN, driven by assets/js/content.js (persisted in localStorage)
-   - Mobile navigation
+   - Mobile navigation (Escape + outside-click close)
    - Scroll-reveal for sections
-   - Active nav-link highlighting via IntersectionObserver
+   - Accurate scroll-spy active nav-link highlighting
+   - Scroll progress bar, elevated header, back-to-top, and contact copy toast
    No backend, no external runtime dependencies — safe for static hosting. */
 
 (function () {
   "use strict";
 
+  var root = document.documentElement;
   var body = document.body;
   var THEME_KEY = "rf-portfolio-theme";
   var LANG_KEY = "rf-portfolio-lang";
 
-  /* ---------------- Portrait fallback ----------------
-     Was an inline onerror="" attribute; moved into JS so the page can run under a strict
-     script-src CSP with no 'unsafe-inline'. Behaviour is unchanged: if the portrait image
-     fails to load, hide it and let the "Şəkil üçün yer" placeholder underneath show through. */
+  /* ---------------- Portrait fallback ---------------- */
   var portraitImg = document.getElementById("portrait-img");
   if (portraitImg) {
     portraitImg.addEventListener("error", function () {
@@ -24,8 +23,7 @@
     });
   }
 
-  /* ---------------- Small path-lookup helper for content.js ----------------
-     Resolves strings like "experience.items[0].bullets[1]" against an object. */
+  /* ---------------- Small path-lookup helper ---------------- */
   function resolvePath(obj, path) {
     var parts = path.replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean);
     var current = obj;
@@ -40,6 +38,7 @@
   var themeToggle = document.getElementById("theme-toggle");
 
   function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
     body.setAttribute("data-theme", theme);
     if (themeToggle) {
       themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
@@ -47,10 +46,12 @@
   }
 
   function getPreferredTheme() {
+    var preset = root.getAttribute("data-theme");
+    if (preset === "light" || preset === "dark") return preset;
     try {
       var stored = localStorage.getItem(THEME_KEY);
       if (stored === "light" || stored === "dark") return stored;
-    } catch (e) { /* localStorage unavailable, fall through */ }
+    } catch (e) { /* ignore */ }
     var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     return prefersDark ? "dark" : "light";
   }
@@ -59,14 +60,14 @@
 
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
-      var current = body.getAttribute("data-theme");
+      var current = root.getAttribute("data-theme") || body.getAttribute("data-theme");
       var next = current === "dark" ? "light" : "dark";
       applyTheme(next);
       try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
     });
   }
 
-  /* ---------------- Language toggle ---------------- */
+  /* ---------------- Language toggle & Dynamic rendering ---------------- */
   var langButtons = document.querySelectorAll(".lang-btn");
   var i18nEls = document.querySelectorAll("[data-i18n]");
   var i18nAriaEls = document.querySelectorAll("[data-i18n-aria]");
@@ -74,44 +75,23 @@
   var metaDescription = document.getElementById("meta-description");
   var ogTitle = document.getElementById("og-title");
   var ogDescription = document.getElementById("og-description");
+  var currentLang = "az";
 
-  /* ---------------- Dynamic list rendering ----------------
-     Every section below is backed by an array in content.js whose length can change
-     (a new job, a new certificate, a new project, a new contact method...), so each is
-     built with DOM APIs from that array instead of fixed data-i18n indices, then fully
-     rebuilt whenever the language is switched. Only the section WRAPPER carries the
-     ".reveal" scroll-fade class (see applyTheme/IntersectionObserver below) — individual
-     generated items never do, because the fade-in observer only ever runs once at page
-     load; an item created later (e.g. after a language toggle) would never be observed
-     and would stay stuck invisible if it relied on its own ".reveal" class. */
   function escapeHtml(str) {
     var div = document.createElement("div");
     div.textContent = str == null ? "" : String(str);
     return div.innerHTML;
   }
 
-  /* escapeHtml() only neutralises &, <, > — safe for text NODES but NOT for values placed
-     inside a double-quoted HTML attribute (e.g. href="..."), since a raw " in the source
-     string would close the attribute early and let the rest of the string be parsed as new
-     attributes/markup (classic attribute-breakout XSS). Every href/src/etc. built from
-     content.js data below MUST use this instead of escapeHtml(). */
   function escapeAttr(str) {
     return escapeHtml(str).replace(/"/g, "&quot;");
   }
 
-  /* Escaping quotes stops attribute-breakout, but a value like "javascript:alert(1)" is
-     still a syntactically valid href that the browser will happily execute on click — no
-     amount of HTML-escaping prevents that, because the danger is the URL *scheme*, not
-     stray markup. Only allow schemes that can't run code (http/https/mailto/tel) or
-     schemeless relative/anchor paths; anything else (javascript:, data:, vbscript:, blob:…)
-     is rejected. Browsers strip tab/newline/CR from anywhere in a URL before reading its
-     scheme (a classic filter-bypass trick, e.g. "java\tscript:alert(1)"), so this strips
-     them first too. */
   function isSafeUrl(url) {
     if (!url) return false;
     var cleaned = String(url).replace(/[\t\n\r]/g, "").trim();
     if (!cleaned) return false;
-    if (!/^[a-z][a-z0-9+.-]*:/i.test(cleaned)) return true; // no scheme -> relative/anchor path
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(cleaned)) return true;
     return /^(https?:|mailto:|tel:)/i.test(cleaned);
   }
 
@@ -134,7 +114,6 @@
     });
   }
 
-  // Shared by both Experience and Education — identical shape: period, title, org, bullets[].
   function renderTimeline(containerId, items) {
     renderInto(containerId, items, function (item) {
       var bullets = (item.bullets || []).map(function (b) {
@@ -166,12 +145,6 @@
     });
   }
 
-  // A certificate opens two possible ways, in priority order:
-  //   1. item.link  — an external URL (e.g. a Coursera verification page): the card
-  //      becomes a normal link to that page.
-  //   2. item.file  — a filename the user has uploaded into assets/certificates/:
-  //      the card opens that document/image directly in a new tab.
-  // If neither is set, the card stays a plain non-interactive <div>, unchanged.
   var CERT_OPEN_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
     'stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
@@ -222,7 +195,6 @@
       var bullets = (proj.bullets || []).map(function (b) {
         return "<li>" + escapeHtml(b) + "</li>";
       }).join("");
-      // Priority: internal detail page (same tab) -> external link (new tab) -> file.
       var isInternalPage = Boolean(proj.page);
       var rawHref = proj.page ? proj.page : (proj.link ? proj.link : (proj.file ? "assets/projects/" + proj.file : ""));
       var href = isSafeUrl(rawHref) ? rawHref : "";
@@ -258,8 +230,6 @@
     });
   }
 
-  // Minimal stroke-icon set matching the site's line-icon language. "default" covers any
-  // icon key the admin tool's dropdown doesn't recognise, so a typo never renders blank.
   var CONTACT_ICONS = {
     email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L7.9 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/>',
@@ -274,6 +244,10 @@
     "default": '<path d="M9 15l6-6M9.5 6.5h5A3.5 3.5 0 0 1 18 10a3.5 3.5 0 0 1-3.5 3.5H13M14.5 17.5h-5A3.5 3.5 0 0 1 6 14a3.5 3.5 0 0 1 3.5-3.5H11"/>'
   };
 
+  var COPY_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+    '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+
   function renderContactMethods(content) {
     var methods = content.contact && content.contact.methods;
     renderInto("contact-methods", methods, function (m) {
@@ -281,18 +255,65 @@
       var href = isSafeUrl(m.href) ? m.href : "#";
       var external = /^https?:\/\//i.test(href);
       var target = external ? ' target="_blank" rel="noopener noreferrer"' : "";
+      var canCopy = m.icon === "email" || m.icon === "phone";
+      var copyBtn = canCopy
+        ? '<button type="button" class="contact-copy-btn" data-copy="' + escapeAttr(m.value) + '" aria-label="' + escapeAttr(m.label + ": " + m.value) + '">' + COPY_ICON + '</button>'
+        : "";
       return (
-        '<a href="' + escapeAttr(href) + '"' + target + '>' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' + glyph + '</svg>' +
-          '<span><span class="clabel">' + escapeHtml(m.label) + '</span><span>' + escapeHtml(m.value) + '</span></span>' +
-        '</a>'
+        '<div class="contact-row">' +
+          '<a class="contact-link" href="' + escapeAttr(href) + '"' + target + '>' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' + glyph + '</svg>' +
+            '<span><span class="clabel">' + escapeHtml(m.label) + '</span><span>' + escapeHtml(m.value) + '</span></span>' +
+          '</a>' +
+          copyBtn +
+        '</div>'
       );
+    });
+  }
+
+  /* ---------------- Toast helper ---------------- */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    toastEl.classList.add("is-visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("is-visible");
+      setTimeout(function () {
+        if (!toastEl.classList.contains("is-visible")) toastEl.hidden = true;
+      }, 220);
+    }, 2000);
+  }
+
+  var contactMethodsEl = document.getElementById("contact-methods");
+  if (contactMethodsEl) {
+    contactMethodsEl.addEventListener("click", function (e) {
+      var btn = e.target.closest(".contact-copy-btn");
+      if (!btn) return;
+      var value = btn.getAttribute("data-copy");
+      if (!value) return;
+      var content = window.SITE_CONTENT && window.SITE_CONTENT[currentLang];
+      var msg = (content && content.copySuccess) ? content.copySuccess + ": " + value : value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () {
+          showToast(msg);
+        }).catch(function () {
+          showToast(value);
+        });
+      } else {
+        showToast(value);
+      }
     });
   }
 
   function applyLanguage(lang) {
     var content = window.SITE_CONTENT && window.SITE_CONTENT[lang];
-    if (!content) return; // content.js failed to load — leave the pre-rendered markup as-is
+    if (!content) return;
+    currentLang = lang;
 
     i18nEls.forEach(function (el) {
       var key = el.getAttribute("data-i18n");
@@ -321,7 +342,7 @@
       if (typeof value === "string") el.setAttribute("href", value);
     });
 
-    document.documentElement.setAttribute("lang", lang);
+    root.setAttribute("lang", lang);
     if (content.meta) {
       document.title = content.meta.title;
       if (metaDescription) metaDescription.setAttribute("content", content.meta.description);
@@ -356,6 +377,13 @@
   /* ---------------- Mobile navigation ---------------- */
   var menuToggle = document.getElementById("menu-toggle");
   var mobileNav = document.getElementById("mobile-nav");
+  var siteHeader = document.getElementById("site-header");
+
+  function closeMobileNav() {
+    if (!mobileNav || !menuToggle) return;
+    mobileNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
 
   if (menuToggle && mobileNav) {
     menuToggle.addEventListener("click", function () {
@@ -364,17 +392,19 @@
     });
 
     mobileNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        mobileNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeMobileNav);
     });
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && mobileNav.classList.contains("open")) {
-        mobileNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
+        closeMobileNav();
         menuToggle.focus();
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      if (mobileNav.classList.contains("open") && siteHeader && !siteHeader.contains(e.target)) {
+        closeMobileNav();
       }
     });
   }
@@ -392,16 +422,19 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
     );
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
-  /* ---------------- Active nav-link highlighting ---------------- */
-  var sections = document.querySelectorAll("main section[id]");
+  /* ---------------- Scroll-spy, Progress Bar, Header & Back-to-Top ---------------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
   var navLinks = document.querySelectorAll(".nav-links a, .mobile-nav a");
+  var scrollProgress = document.getElementById("scroll-progress");
+  var backToTop = document.getElementById("back-to-top");
+  var ticking = false;
 
   function setActiveLink(id) {
     navLinks.forEach(function (link) {
@@ -410,18 +443,64 @@
     });
   }
 
-  if ("IntersectionObserver" in window && sections.length) {
-    var navObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            setActiveLink(entry.target.id);
+  function updateOnScroll() {
+    ticking = false;
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    var docHeight = root.scrollHeight - window.innerHeight;
+
+    if (scrollProgress && docHeight > 0) {
+      var pct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
+      scrollProgress.style.transform = "scaleX(" + (pct / 100) + ")";
+    }
+
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", scrollY > 16);
+    }
+
+    if (backToTop) {
+      var showTop = scrollY > 420;
+      if (showTop) {
+        backToTop.hidden = false;
+        requestAnimationFrame(function () { backToTop.classList.add("is-visible"); });
+      } else {
+        backToTop.classList.remove("is-visible");
+      }
+    }
+
+    if (sections.length) {
+      var activeId = "";
+      var marker = 130;
+      if (scrollY + window.innerHeight >= root.scrollHeight - 40) {
+        activeId = sections[sections.length - 1].id;
+      } else {
+        for (var i = 0; i < sections.length; i++) {
+          var rect = sections[i].getBoundingClientRect();
+          if (rect.top <= marker && rect.bottom > marker) {
+            activeId = sections[i].id;
+            break;
           }
-        });
-      },
-      { threshold: 0.4, rootMargin: "-72px 0px -40% 0px" }
-    );
-    sections.forEach(function (section) { navObserver.observe(section); });
+          if (rect.top <= marker) {
+            activeId = sections[i].id;
+          }
+        }
+      }
+      if (activeId) setActiveLink(activeId);
+    }
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateOnScroll);
+    }
+  }, { passive: true });
+
+  updateOnScroll();
+
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   }
 
   /* ---------------- Footer year ---------------- */

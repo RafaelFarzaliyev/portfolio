@@ -5,20 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Security hardening: this page has no inline <script>/<style> and makes no fetch/XHR
      calls, so script-src and connect-src can be locked to 'self' with no 'unsafe-inline'.
-     style-src/font-src only need to allow Google Fonts, the page's one external dependency.
-     Note: frame-ancestors (clickjacking protection) is intentionally NOT listed here — the
-     CSP spec ignores that directive when delivered via <meta>; it only takes effect as a
-     real HTTP response header, which needs to be set at the hosting/CDN level. -->
+     style-src/font-src only need to allow Google Fonts, the page's one external dependency. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Rəfael Fərzəliyev — Hüquq Məzunu və Legal Tech</title>
-<meta name="description" content="Rəfael Fərzəliyev — Bakı Dövlət Universitetinin hüquq məzunu, korporativ hüquq və Legal Tech sahəsində təcrübəyə malikdir." id="meta-description">
+<title>Rəfael Fərzəliyev — Hüquqşünas, Magistrant və Legal Tech</title>
+<meta name="description" content="İnformasiya hüququ üzrə magistrant və hüquqşünas. Korporativ hüquq, məhkəmə sənədləşməsi və Legal Tech sahələrində təcrübəyə malikdir." id="meta-description">
 <meta name="author" content="Rəfael Fərzəliyev">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rəfael Fərzəliyev — Hüquq Məzunu və Legal Tech" id="og-title">
-<meta property="og:description" content="Bakı Dövlət Universitetinin hüquq məzunu — Legal Tech, müqavilə hüququ və hüquqi maarifləndirmə." id="og-description">
+<meta property="og:title" content="Rəfael Fərzəliyev — Hüquqşünas, Magistrant və Legal Tech" id="og-title">
+<meta property="og:description" content="İnformasiya hüququ üzrə magistrant və hüquqşünas — Legal Tech, müqavilə hüququ və məhkəmə sənədləşməsi." id="og-description">
 <meta property="og:image" content="./assets/images/og-cover.svg">
 <meta property="og:locale" content="az_AZ">
 
@@ -30,14 +27,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
+<script src="./assets/js/theme-init.js"></script>
 <link rel="stylesheet" href="./assets/css/style.css">
 </head>
-<body data-theme="light">
+<body>
 
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main" data-i18n="skip">Məzmuna keç</a>
 
 <!-- ============================= HEADER ============================= -->
-<header class="site-header">
+<header class="site-header" id="site-header">
   <nav class="nav container" aria-label="Primary">
     <a href="#hero" class="brand" aria-label="Rəfael Fərzəliyev — ana səhifə">
       <span class="brand-mark" aria-hidden="true">RF</span>
@@ -85,21 +84,21 @@
   <section class="hero" id="hero">
     <div class="container hero-grid">
       <div>
-        <p class="docket"><span data-i18n="hero.docket">Bakı, Azərbaycanda qeydə alınıb — 2026 məzunu, Hüquq fakültəsi</span></p>
+        <p class="docket"><span data-i18n="hero.docket">Bakı, Azərbaycan — İnformasiya hüququ magistrantı</span></p>
         <h1><span data-i18n="hero.nameFirst">Rəfael</span><br><em data-i18n="hero.nameLast">Fərzəliyev</em></h1>
-        <p class="role" data-i18n="hero.role">HÜQUQ MƏZUNU — LEGAL TECH VƏ MÜQAVİLƏ HÜQUQU</p>
-        <p class="lede" data-i18n="hero.lede">Bakı Dövlət Universitetinin Hüquq fakültəsi məzunuyam, korporativ hüquq və məhkəmə prosedurları üzrə praktiki təcrübəyə malikəm. Legal Tech sahəsinə maraq göstərir, hüquqi iş axınlarını optimallaşdırmaq üçün Python, data analitikası və süni intellekt alətlərindən istifadə edirəm.</p>
+        <p class="role" data-i18n="hero.role">HÜQUQŞÜNAS • MAGİSTRANT • LEGAL TECH</p>
+        <p class="lede" data-i18n="hero.lede">İnformasiya hüququ üzrə magistrant və hüquqşünasam. Korporativ hüquq, müqavilələrin hazırlanması və məhkəmə sənədləşməsi sahəsində praktiki təcrübəyə malikəm. Hüquqi proseslərin avtomatlaşdırılması və Legal Tech həllərinin hazırlanması istiqamətində Python və süni intellekt alətlərindən istifadə edirəm.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#contact" data-i18n="hero.ctaContact">Əlaqə saxla</a>
           <a class="btn btn-ghost" href="#experience" data-i18n="hero.ctaExperience">Təcrübəyə bax</a>
-          <a class="btn btn-ghost" id="cv-download-link" href="./assets/files/Rafael_Farzaliyev_CV.pdf" download data-i18n="hero.ctaDownload" data-i18n-href="hero.cvFile">CV Yüklə</a>
+          <a class="btn btn-ghost" id="cv-download-link" href="./assets/files/Rafael_Farzaliyev_CV.pdf" download data-i18n="hero.ctaDownload" data-i18n-href="hero.cvFile">CV-ni yüklə</a>
         </div>
       </div>
       <div class="hero-portrait">
         <div class="portrait-frame">
           <div class="placeholder-copy">
-            <strong data-i18n="hero.portraitTitle">Şəkil üçün yer</strong>
-            <span data-i18n="hero.portraitBody">Şəkil görsənmirsə səhifəni yeniləməyi yoxlayın.</span>
+            <strong data-i18n="hero.portraitTitle">Profil şəkli</strong>
+            <span data-i18n="hero.portraitBody">Şəkil yüklənmədikdə, səhifəni yeniləyin.</span>
           </div>
           <img class="portrait-img" id="portrait-img" src="./assets/images/portrait.jpg" alt="Rəfael Fərzəliyev">
         </div>
@@ -112,14 +111,14 @@
   <section id="about">
     <div class="container">
       <div class="section-head reveal">
-        <span class="clause" data-i18n="about.eyebrow">Maddə 01 — Bəyanat</span>
+        <span class="clause" data-i18n="about.eyebrow">Bölmə 01 — Haqqımda</span>
         <h2 data-i18n="about.title">Rəfael haqqında</h2>
       </div>
       <div class="about-grid">
         <div class="about-copy reveal">
-          <p data-i18n="about.p1">Bakı Dövlət Universitetinin Hüquq fakültəsi məzunuyam, korporativ hüquq və məhkəmə prosedurları üzrə praktiki təcrübəyə malikəm. Legal Tech sahəsinə maraq göstərir, hüquqi iş axınlarını optimallaşdırmaq üçün Python və data analitikasından istifadə edirəm. Məqsədim analitik və hüquqi bilikləri birləşdirərək dəqiq, əlçatan həllər təqdim etməkdir.</p>
-          <p data-i18n="about.p2">Praktiki təcrübəmə "Azərbaycan Dəmir Yolları" QSC-də hüquq təcrübəçisi kimi korporativ müqavilələrin hazırlanması, Bakı Ağır Cinayətlər Məhkəməsində hakimlərin yanında könüllü müşahidəçi kimi iştirak, həmçinin "Femida" Vəkillik Modulunda simulyasiya edilmiş məhkəmə işləri üzərində vəkillik və sənədləşmə bacarıqlarımın inkişafı daxildir.</p>
-          <p data-i18n="about.p3">Formal hüquqi işdən əlavə, "Saniyəlik Hüquq" layihəsinin təsisçisiyəm — mürəkkəb Azərbaycan qanunvericiliyini vizual məzmuna çevirən ictimai maarifləndirmə təşəbbüsü, hazırda 780+ izləyici və 40,000+ ümumi baxışa malikdir. Hüquqi bilikləri texnologiya ilə birləşdirərək dəqiq və əlçatan həllər təqdim etməyə çalışıram.</p>
+          <p data-i18n="about.p1">Bakı Dövlət Universitetində İnformasiya hüququ üzrə magistr təhsili alıram və hüquqi yanaşmanı analitik düşüncə ilə birləşdirirəm.</p>
+          <p data-i18n="about.p2">6 saylı Vəkil Bürosunda vəkil köməkçisi və "Azərbaycan Dəmir Yolları" QSC-də hüquq təcrübəçisi kimi fəaliyyət göstərmişəm.</p>
+          <p data-i18n="about.p3">Eyni zamanda "Saniyəlik Hüquq" maarifləndirmə layihəsinin təsisçisiyəm və lokal Legal Tech alətləri hazırlayıram.</p>
         </div>
         <div class="reveal" id="about-stats">
           <!-- Dynamically rendered from content.js by script.js (renderAboutStats) -->
@@ -132,9 +131,9 @@
   <section id="experience">
     <div class="container">
       <div class="section-head reveal">
-        <span class="clause" data-i18n="experience.eyebrow">Maddə 02 — Qeyd</span>
+        <span class="clause" data-i18n="experience.eyebrow">Bölmə 02 — Təcrübə</span>
         <h2 data-i18n="experience.title">Peşəkar Təcrübə</h2>
-        <p data-i18n="experience.subtitle">Hüquqi təcrübələrimin, könüllülük fəaliyyətimin və məhkəmə prosesləri ilə tanışlığımın qısa xülasəsi.</p>
+        <p data-i18n="experience.subtitle">Vəkillik, korporativ hüquq təcrübəm, könüllülük fəaliyyətim və məhkəmə sistemi üzrə qazandığım praktiki biliklərin xülasəsi.</p>
       </div>
 
       <div class="timeline reveal" id="experience-timeline">
@@ -147,7 +146,7 @@
   <section id="education">
     <div class="container">
       <div class="section-head reveal">
-        <span class="clause" data-i18n="education.eyebrow">Maddə 03 — Baza</span>
+        <span class="clause" data-i18n="education.eyebrow">Bölmə 03 — Təhsil</span>
         <h2 data-i18n="education.title">Təhsil</h2>
       </div>
       <div class="timeline reveal" id="education-timeline">
@@ -160,7 +159,7 @@
   <section id="skills">
     <div class="container">
       <div class="section-head reveal">
-        <span class="clause" data-i18n="skills.eyebrow">Maddə 04 — Səlahiyyətlər</span>
+        <span class="clause" data-i18n="skills.eyebrow">Bölmə 04 — Bacarıqlar</span>
         <h2 data-i18n="skills.title">Bacarıqlar</h2>
       </div>
 
@@ -170,7 +169,7 @@
         </div>
 
         <div class="skill-card reveal">
-          <h3 data-i18n="skills.languagesTitle">Dillər</h3>
+          <h3 data-i18n="skills.languagesTitle">Dil Bilikləri</h3>
           <ul id="lang-list">
             <!-- Dynamically rendered from content.js by script.js (renderLanguages) -->
           </ul>
@@ -183,7 +182,7 @@
   <section id="certifications">
     <div class="container">
       <div class="section-head reveal">
-        <span class="clause" data-i18n="certifications.eyebrow">Maddə 05 — Sənədlər</span>
+        <span class="clause" data-i18n="certifications.eyebrow">Bölmə 05 — Sertifikatlar</span>
         <h2 data-i18n="certifications.title">Sertifikatlar</h2>
       </div>
 
@@ -197,7 +196,7 @@
   <section id="projects">
     <div class="container">
       <div class="section-head reveal">
-        <span class="clause" data-i18n="projects.eyebrow">Maddə 06 — Təşəbbüs</span>
+        <span class="clause" data-i18n="projects.eyebrow">Bölmə 06 — Layihələr</span>
         <h2 data-i18n="projects.title">Layihələr</h2>
       </div>
 
@@ -212,9 +211,9 @@
     <div class="container">
       <div class="contact-panel reveal">
         <div>
-          <span class="clause" data-i18n="contact.eyebrow">Maddə 07 — Yazışma</span>
+          <span class="clause" data-i18n="contact.eyebrow">Bölmə 07 — Əlaqə</span>
           <h2 data-i18n="contact.title">Əlaqə</h2>
-          <p data-i18n="contact.description">Bakıda və digər yerlərdə hüquq...</p>
+          <p data-i18n="contact.description">Bakıda və digər regionlarda hüquq və Legal Tech sahəsində karyera imkanlarına açığam. Mənimlə əlaqə saxlamağın ən sürətli yolu elektron poçtdur.</p>
         </div>
         <div class="contact-list" id="contact-methods">
           <!-- Dynamically rendered from content.js by script.js (renderContactMethods) -->
@@ -226,8 +225,14 @@
 </main>
 
 <footer class="site-footer">
-  <p>&copy; <span id="year"></span> Rəfael Fərzəliyev — <span data-i18n="footer">Bakı, Azərbaycan. Legal Tech üçün diqqətlə hazırlanıb.</span></p>
+  <p>&copy; <span id="year"></span> Rəfael Fərzəliyev — <span data-i18n="footer">Bakı, Azərbaycan • Hüquq və texnologiyanın kəsişməsində karyera qururam.</span></p>
 </footer>
+
+<button class="back-to-top" id="back-to-top" type="button" data-i18n-aria="backToTopLabel" aria-label="Yuxarı qayıt" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="./assets/js/content.js"></script>
 <script src="./assets/js/script.js"></script>

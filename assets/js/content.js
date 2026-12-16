@@ -1,13 +1,15 @@
 window.SITE_CONTENT = {
   "az": {
     "meta": {
-      "title": "Rəfael Fərzəliyev — Hüquqşünas və Legal Tech",
-      "description": "Bakı Dövlət Universitetinin hüquq məzunu. Korporativ hüquq, müqavilə hüququ və Legal Tech sahələrində maraqlanır."
+      "title": "Rəfael Fərzəliyev — Hüquqşünas, Magistrant və Legal Tech",
+      "description": "İnformasiya hüququ üzrə magistrant və hüquqşünas. Korporativ hüquq, məhkəmə sənədləşməsi və Legal Tech sahələrində təcrübəyə malikdir."
     },
     "skip": "Məzmuna keç",
     "themeToggleLabel": "Tünd rejimi aç/bağla",
     "menuToggleLabel": "Menyunu aç",
     "langToggleLabel": "Dili dəyiş",
+    "backToTopLabel": "Yuxarı qayıt",
+    "copySuccess": "Kopyalandı",
     "nav": {
       "about": "Haqqımda",
       "experience": "Təcrübə",
@@ -18,11 +20,11 @@ window.SITE_CONTENT = {
       "contact": "Əlaqə"
     },
     "hero": {
-      "docket": "Bakı, Azərbaycan — Hüquq məzunu (2026)",
+      "docket": "Bakı, Azərbaycan — İnformasiya hüququ magistrantı",
       "nameFirst": "Rəfael",
       "nameLast": "Fərzəliyev",
-      "role": "HÜQUQŞÜNAS • LEGAL TECH • MÜQAVİLƏ HÜQUQU",
-      "lede": "Bakı Dövlət Universitetinin Hüquq fakültəsini bitirmişəm və korporativ hüquq sahəsində, eləcə də məhkəmə proseslərində praktiki təcrübə qazanmışam.",
+      "role": "HÜQUQŞÜNAS • MAGİSTRANT • LEGAL TECH",
+      "lede": "İnformasiya hüququ üzrə magistrant və hüquqşünasam. Korporativ hüquq, müqavilələrin hazırlanması və məhkəmə sənədləşməsi sahəsində praktiki təcrübəyə malikəm. Hüquqi proseslərin avtomatlaşdırılması və Legal Tech həllərinin hazırlanması istiqamətində Python və süni intellekt alətlərindən istifadə edirəm.",
       "ctaContact": "Əlaqə saxla",
       "ctaExperience": "Təcrübəyə bax",
       "ctaDownload": "CV-ni yüklə",
@@ -33,21 +35,21 @@ window.SITE_CONTENT = {
     "about": {
       "eyebrow": "Bölmə 01 — Haqqımda",
       "title": "Rəfael haqqında",
-      "p1": "Analitik düşüncə ilə hüquqi yanaşmanı birləşdirməyi sevirəm — müqavilələrin hazırlanmasından məhkəmə materiallarının təhlilinə qədər.",
-      "p2": "\"Azərbaycan Dəmir Yolları\" QSC-də hüquq təcrübəçisi kimi korporativ müqavilələrin hazırlanması və hüquqi araşdırmalar üzərində çalışmışam.",
-      "p3": "Bununla yanaşı, \"Saniyəlik Hüquq\" layihəsinin təsisçisiyəm. Layihə çərçivəsində mürəkkəb hüquqi mövzuları hüquqi dizayn prinsipləri əsasında sadə və vizual formada təqdim edirəm.",
+      "p1": "Bakı Dövlət Universitetində İnformasiya hüququ üzrə magistr təhsili alıram və hüquqi yanaşmanı analitik düşüncə ilə birləşdirirəm — müqavilələrin tərtibindən məhkəmə sənədləşməsinə və proseslərin avtomatlaşdırılmasına qədər.",
+      "p2": "6 saylı Vəkil Bürosunda vəkil köməkçisi kimi mülki, inzibati və cinayət işləri üzrə 30-dan çox prosessual sənəd hazırlamış, Elektron Məhkəmə üzrə sənəd dövriyyəsini və müddətləri idarə etmişəm. Bundan əvvəl \"Azərbaycan Dəmir Yolları\" QSC-də hüquq təcrübəçisi kimi 20-dən çox müqavilə, iddia və pretenziya üzərində çalışmışam.",
+      "p3": "Eyni zamanda \"Saniyəlik Hüquq\" maarifləndirmə layihəsinin (780+ izləyici, 40,000+ baxış) təsisçisiyəm və hüquqşünasların gündəlik işini sürətləndirən lokal Legal Tech alətləri (LegalDesk, NormaCheck, Müqavilə Yoxlayıcı, İddia Ərizəsi Hazırlayıcı) hazırlayıram.",
       "stats": [
         {
           "label": "Təhsil",
-          "value": "Hüquqşünaslıq (Bakalavr), BDU"
+          "value": "İnformasiya hüququ (Magistr), BDU"
         },
         {
           "label": "İxtisaslaşma",
-          "value": "Müqavilə Hüququ və Legal Tech"
+          "value": "Məhkəmə Sənədləşməsi, Müqavilə Hüququ & Legal Tech"
         },
         {
           "label": "Dillər",
-          "value": "Azərbaycan • İngilis • Türk • İspan"
+          "value": "Azərbaycan • İngilis • Türk • İspan • Rus"
         },
         {
           "label": "Məkan",
@@ -58,26 +60,35 @@ window.SITE_CONTENT = {
     "experience": {
       "eyebrow": "Bölmə 02 — Təcrübə",
       "title": "Peşəkar Təcrübə",
-      "subtitle": "Hüquqi təcrübəm, könüllülük fəaliyyətim və məhkəmə sistemi ilə bağlı qazandığım praktiki biliklərin qısa xülasəsi.",
+      "subtitle": "Vəkillik, korporativ hüquq təcrübəm, könüllülük fəaliyyətim və məhkəmə sistemi üzrə qazandığım praktiki biliklərin xülasəsi.",
       "items": [
         {
-          "period": "İyul 2026 — Sentyabr 2024",
-          "title": "Hüquq Təcrübəçisi",
-          "org": "\"Azərbaycan Dəmir Yolları\" QSC",
+          "period": "Noyabr 2026 — Dekabr 2026",
+          "title": "Vəkil köməkçisi",
+          "org": "6 saylı Vəkil Bürosu",
           "bullets": [
-            "20+ müqavilənin (beynəlxalq NDA daxil) tərtibi, baxışı və danışıqlar dəstəyi",
-            "Məhkəmə mübahisələrində pretenziya, iddia ərizəsi və etiraz sənədlərinin hazırlanması",
-            "Əmək hüququ üzrə Gürcüstan və Azərbaycan qanunvericiliyinin müqayisəli təhlili",
-            "Hüquq departamenti üçün icazələr matrisinin konsepsiyası üzrə məsləhətləşmə və korporativ protokolların hazırlanması"
+            "Məhkəmə və dövlət orqanları üzrə mülki, inzibati və cinayət işlərinə dair 30-dan çox hüquqi sənədin (iddia ərizəsi, apellyasiya şikayəti, vəsatət, mediasiya müraciəti) hazırlanması.",
+            "Elektron Məhkəmə üzrə sənəd dövriyyəsinin idarə olunması, bildiriş və iclasların izlənilməsi, prosessual müddətlərə nəzarət."
           ]
         },
         {
-          "period": "Oktyabr 2024 — Mart 2025",
+          "period": "İyul 2026 — Sentyabr 2026",
+          "title": "Təcrübəçi (Hüquq)",
+          "org": "\"Azərbaycan Dəmir Yolları\" QSC",
+          "bullets": [
+            "Beynəlxalq NDA-lar da daxil olmaqla, 20-dən çox müqavilənin hazırlanması, hüquqi baxışdan keçirilməsi və danışıqlar dəstəyi.",
+            "Məhkəmə mübahisələrində pretenziya, iddia ərizəsi və etirazların hazırlanması.",
+            "Gürcüstan və Azərbaycan əmək qanunvericiliyinin müqayisəli təhlili.",
+            "İcazələr matrisi kimi korporativ sənədlərin və protokolların hazırlanmasında iştirak."
+          ]
+        },
+        {
+          "period": "Oktyabr 2024 — Yanvar 2025",
           "title": "Könüllü",
           "org": "\"Femida\" Vəkillik Modulu",
           "bullets": [
-            "Vəkillik fəaliyyəti və hüquqi sənədlərin hazırlanması üzrə intensiv təlim proqramını uğurla tamamlamışam.",
-            "Simulyasiya edilmiş məhkəmə prosesləri çərçivəsində iş materiallarını təhlil etmiş və müdafiə strategiyalarının hazırlanmasında iştirak etmişəm."
+            "Vəkillik peşəsi ilə yaxından tanışlıq; vəkillik fəaliyyəti və hüquqi sənədlərin hazırlanması üzrə intensiv təlim proqramının tamamlanması.",
+            "İş materiallarının təhlili və simulyasiya edilmiş məhkəmə işləri üzərində müdafiə strategiyasının hazırlanması."
           ]
         },
         {
@@ -85,8 +96,8 @@ window.SITE_CONTENT = {
           "title": "Könüllü",
           "org": "Bakı Ağır Cinayətlər Məhkəməsi",
           "bullets": [
-            "Hakimlərin fəaliyyətini müşahidə edərək Cinayət Prosessual Məcəlləsinin praktik tətbiqi ilə tanış olmuşam.",
-            "Məhkəmə sənədlərinin hazırlanmasına dəstək məqsədilə hüquqi araşdırmalar aparmış və iş materiallarını təhlil etmişəm."
+            "Məhkəmə iclaslarının müşahidəsi və hakimlərin fəaliyyəti əsasında Cinayət Prosessual Məcəlləsinin praktik tətbiqi ilə tanışlıq.",
+            "Sənədlərin hazırlanmasında iştirak və iş materialları üzrə hüquqi araşdırmaların aparılması."
           ]
         }
       ]
@@ -96,19 +107,19 @@ window.SITE_CONTENT = {
       "title": "Təhsil",
       "items": [
         {
-          "period": "2022 — 2026",
-          "title": "Hüquqşünaslıq (Bakalavr)",
+          "period": "2026 — Hazırda",
+          "title": "Magistr (LL.M.), İnformasiya hüququ",
           "org": "Bakı Dövlət Universiteti",
           "bullets": [
-            "Hüquqi araşdırma, analitik düşüncə və hüququn praktiki tətbiqi sahələrində möhkəm təməl formalaşdırmış, eyni zamanda Legal Tech və informasiya hüququ istiqamətlərində biliklərimi inkişaf etdirməyə xüsusi maraq göstərmişəm."
+            "İnformasiya hüququ sahəsində ixtisaslaşaraq hüquq və texnologiyanın kəsişməsində, rəqəmsal tənzimləmə və Legal Tech istiqamətində biliklərimi dərinləşdirirəm."
           ]
         },
         {
-          "period": "2026 — Hazırda",
-          "title": "İnformasiya Hüququ (Magistr)",
+          "period": "2022 — 2026",
+          "title": "Bakalavr (LL.B.), Hüquqşünaslıq",
           "org": "Bakı Dövlət Universiteti",
           "bullets": [
-            "İnformasiya hüququ sahəsində ixtisaslaşmağı hədəfləyir, hüquq və texnologiyanın kəsişməsində biliklərimi dərinləşdirməyi planlaşdırıram."
+            "Hüquqi araşdırma, analitik düşüncə və hüququn praktiki tətbiqi sahələrində möhkəm təməl formalaşdırmış, eyni zamanda Legal Tech və informasiya hüququ istiqamətlərində layihələr inkişaf etdirmişəm."
           ]
         }
       ]
@@ -120,20 +131,21 @@ window.SITE_CONTENT = {
         {
           "title": "Hüquqi Bacarıqlar",
           "items": [
-            "Hüquqi Araşdırma",
-            "Hüquqi Sənədlərin Hazırlanması",
+            "Hüquqi Araşdırma və Yazı",
             "Müqavilə Hüququ",
-            "Hüquqi Yazı"
+            "Prosessual Sənədləşmə",
+            "Hüquqi Məlumat Bazaları",
+            "Elektron Məhkəmə"
           ]
         },
         {
-          "title": "Legal Tech və Rəqəmsal Alətlər",
+          "title": "Texniki və Legal Tech",
           "items": [
-            "Legal Tech",
-            "Generativ Süni İntellekt Alətləri",
             "Python",
-            "Hüquqi Data Analizi",
-            "MS Office"
+            "AI-assisted Software Development",
+            "AI Alətləri və Prompt Engineering",
+            "Legal Tech Sistemləri",
+            "MS Word, Excel, PowerPoint"
           ]
         },
         {
@@ -154,7 +166,7 @@ window.SITE_CONTENT = {
         },
         {
           "name": "İngilis dili",
-          "level": "C1 (Dinləmə: C2)"
+          "level": "C1 (EF SET · 70/100)"
         },
         {
           "name": "Türk dili",
@@ -176,43 +188,43 @@ window.SITE_CONTENT = {
       "open": "Sertifikatı gör",
       "items": [
         {
-          "seal": "YALE",
-          "title": "Amerika Müqavilə Hüququ I",
-          "issuer": "Yale Universiteti · Coursera · İyun 2026",
-          "description": "Amerika Ümumi Hüququnun müqavilə hüququ üzrə əsas prinsiplərini öyrənmişəm.",
-          "link": "https://www.coursera.org/account/accomplishments/verify/CRNME1E4ZMTM",
+          "seal": "CoE",
+          "title": "Artificial Intelligence and Human Rights",
+          "issuer": "Avropa Şurası (HELP) · Dekabr 2026",
+          "description": "Süni intellekt və insan hüquqları, Avropa hüquqi çərçivələri, risk qiymətləndirilməsi və fərdi məlumatların qorunması üzrə onlayn kursu uğurla tamamlamışam.",
+          "link": "https://help.elearning.ext.coe.int/admin/tool/certificate/index.php?code=5311226282RF",
           "file": ""
         },
         {
-          "seal": "EF SET",
-          "title": "EF SET İngilis dili sertifikatı",
-          "issuer": "EF SET · 27 iyun 2026",
-          "description": "İngilis dili üzrə EF SET imtahanından 70/100 nəticə əldə edərək C1 (Advanced) səviyyəsi müəyyən edilmişdir.",
-          "link": "https://cert.efset.org/JV3Aq8",
+          "seal": "VAND",
+          "title": "Generative AI for Legal Services Primer",
+          "issuer": "Vanderbilt Universiteti (Coursera) · Noyabr 2026",
+          "description": "Hüquqi xidmətlərdə generativ AI, prompt engineering, hüquqi araşdırma və yazı, etik və məxfilik riskləri üzrə kursu uğurla başa vurmuşam.",
+          "link": "https://coursera.org/verify/0R985UCQ442X",
           "file": ""
         },
         {
           "seal": "ADY",
           "title": "Hüquq departamentində Yay təcrübə proqramı",
-          "issuer": "Azərbaycan Dəmir Yolları · 11 sentyabr 2026",
+          "issuer": "Azərbaycan Dəmir Yolları · Sentyabr 2026",
           "description": "Azərbaycan Dəmir Yollarının Hüquq departamentində Yay təcrübə proqramı çərçivəsində uğurlu fəaliyyətə görə sertifikatla təltif edilmişəm.",
           "link": "",
           "file": "ADY_sertifikat.pdf"
         },
         {
-          "seal": "VAND",
-          "title": "Hüquq Xidmətləri üçün Generativ Süni İntellekt üzrə Giriş Kursu",
-          "issuer": "Vanderbilt Universiteti (Coursera) · 25 noyabr 2026",
-          "description": "Vanderbilt Universiteti tərəfindən hazırlanmış və Coursera platforması üzərindən təqdim olunan \"Generative AI for Legal Services Primer\" onlayn kursunu uğurla başa vurduğuna görə təltif edilmişdir.",
-          "link": "https://coursera.org/verify/0R985UCQ442X",
+          "seal": "EF SET",
+          "title": "EF SET İngilis dili sertifikatı",
+          "issuer": "EF SET · İyun 2026",
+          "description": "İngilis dili üzrə EF SET imtahanından 70/100 nəticə əldə edərək C1 (Advanced) səviyyəsi müəyyən edilmişdir.",
+          "link": "https://cert.efset.org/JV3Aq8",
           "file": ""
         },
         {
-          "seal": "CoE",
-          "title": "Süni İntellekt və İnsan Hüquqları",
-          "issuer": "Avropa Şurası HELP Proqramı · 1 dekabr 2026",
-          "description": "Avropa Şurasının Hüquqşünaslar üçün İnsan Hüquqları Təhsili (HELP) platformasında \"Artificial Intelligence and Human Rights\" onlayn kursunu uğurla tamamladığına görə verilmişdir.",
-          "link": "https://help.elearning.ext.coe.int/admin/tool/certificate/index.php?code=5311226282RF",
+          "seal": "YALE",
+          "title": "American Contract Law I",
+          "issuer": "Yale Universiteti (Coursera) · İyun 2026",
+          "description": "Müqavilələrin bağlanması, təklif və aksept, consideration və promissory estoppel doktrinası üzrə kursu uğurla tamamlamışam.",
+          "link": "https://www.coursera.org/account/accomplishments/verify/CRNME1E4ZMTM",
           "file": ""
         }
       ]
@@ -321,7 +333,7 @@ window.SITE_CONTENT = {
             "Ailə Hüququ"
           ],
           "bullets": [
-            "Mülki, əmək və ailə hüququna dair mövzuları infoqrafik formatına çevirərək 780-dən çox izləyicidən ibarət orqanik auditoriya formalaşdırmışam.",
+            "Mülki, əmək və ailə hüququna dair maarifləndirici materiallar hazırlayaraq 780-dən çox izləyicidən ibarət orqanik auditoriya formalaşdırmışam.",
             "Araşdırma, məzmunun hazırlanması, dizayn və yayımlanma daxil olmaqla bütün istehsal prosesini müstəqil idarə edərək 40,000-dən çox ümumi baxış əldə etmişəm.",
             "Layihənin təsisçisi olaraq strateji inkişaf, kontent planlaşdırılması və yaradıcı qərarların hamısını müstəqil şəkildə həyata keçirmişəm."
           ],
@@ -359,13 +371,15 @@ window.SITE_CONTENT = {
   },
   "en": {
     "meta": {
-      "title": "Rafael Farzaliyev — Lawyer & Legal Tech",
-      "description": "Law graduate from Baku State University with practical experience in corporate legal practice and a growing interest in Legal Tech."
+      "title": "Rafael Farzaliyev — Lawyer, LL.M. Candidate & Legal Tech",
+      "description": "LL.M. candidate in Information Law and lawyer with practical experience in corporate law, contract drafting, court documentation, and Legal Tech."
     },
     "skip": "Skip to content",
     "themeToggleLabel": "Toggle dark mode",
     "menuToggleLabel": "Open menu",
     "langToggleLabel": "Switch language",
+    "backToTopLabel": "Back to top",
+    "copySuccess": "Copied",
     "nav": {
       "about": "About",
       "experience": "Experience",
@@ -376,11 +390,11 @@ window.SITE_CONTENT = {
       "contact": "Contact"
     },
     "hero": {
-      "docket": "Based in Baku, Azerbaijan — LL.B. Graduate (2026)",
+      "docket": "Based in Baku, Azerbaijan — LL.M. Candidate in Information Law",
       "nameFirst": "Rafael",
       "nameLast": "Farzaliyev",
-      "role": "LAWYER • LEGAL TECH • CONTRACT LAW",
-      "lede": "I graduated from the Faculty of Law at Baku State University and gained practical experience in corporate legal practice and courtroom proceedings. My current focus is on Legal Tech.",
+      "role": "LAWYER • LL.M. CANDIDATE • LEGAL TECH",
+      "lede": "I am an LL.M. candidate in Information Law and a lawyer with hands-on experience in corporate law, contract drafting, and court documentation. I build Legal Tech solutions and automate legal workflows using Python and AI tools.",
       "ctaContact": "Contact Me",
       "ctaExperience": "View Experience",
       "ctaDownload": "Download CV",
@@ -391,21 +405,21 @@ window.SITE_CONTENT = {
     "about": {
       "eyebrow": "Section 01 — About",
       "title": "About Rafael",
-      "p1": "I enjoy combining legal reasoning with an analytical mindset—from drafting contracts to reviewing case materials.",
-      "p2": "As a Legal Trainee at Azerbaijan Railways (ADY) CJSC, I worked on corporate contracts and legal research.",
-      "p3": "Outside my professional work, I founded 'Saniyəlik Hüquq', a legal education initiative that transforms complex Azerbaijani legislation into clear and accessible visual content using Legal Design principles.",
+      "p1": "I am pursuing an LL.M. in Information Law at Baku State University, combining legal reasoning with an analytical mindset—from contract drafting and court filings to workflow automation.",
+      "p2": "As an Attorney's Assistant at Law Office No. 6, I drafted 30+ court and agency filings across civil, administrative, and criminal matters and managed e-Court (Elektron Məhkəmə) workflows and deadlines. Previously, as a Legal Intern at Azerbaijan Railways (ADY) CJSC, I worked on 20+ contracts, claims, and comparative labor law research.",
+      "p3": "I also founded \"Saniyəlik Hüquq\" (780+ followers, 40,000+ views), a legal education initiative, and build local-first Legal Tech tools (LegalDesk, NormaCheck, Contract Checker, Claim Statement Builder) using Python and AI.",
       "stats": [
         {
           "label": "Education",
-          "value": "LL.B., Baku State University"
+          "value": "LL.M. in Information Law, BSU"
         },
         {
           "label": "Focus",
-          "value": "Contract Law & Legal Tech"
+          "value": "Litigation Drafting, Contract Law & Legal Tech"
         },
         {
           "label": "Languages",
-          "value": "Azerbaijani • English • Turkish • Spanish"
+          "value": "Azerbaijani • English • Turkish • Spanish • Russian"
         },
         {
           "label": "Location",
@@ -416,21 +430,30 @@ window.SITE_CONTENT = {
     "experience": {
       "eyebrow": "Section 02 — Experience",
       "title": "Professional Experience",
-      "subtitle": "A summary of my legal internships, volunteer work, and practical courtroom experience.",
+      "subtitle": "A summary of my legal assistantship, corporate internship, volunteer work, and courtroom experience.",
       "items": [
+        {
+          "period": "November 2026 — December 2026",
+          "title": "Attorney's Assistant",
+          "org": "Law Office No. 6",
+          "bullets": [
+            "Prepared 30+ legal filings across civil, administrative, and criminal matters for courts and state authorities (statements of claim, appeals, motions, and mediation applications).",
+            "Managed e-Court (Elektron Məhkəmə) document workflows, tracked court notifications and hearings, and monitored procedural deadlines."
+          ]
+        },
         {
           "period": "July 2026 — September 2026",
           "title": "Legal Intern",
           "org": "Azerbaijan Railways (ADY) CJSC",
           "bullets": [
-            "Drafted, reviewed and supported negotiations on 20+ supply and service agreements, including an international NDA",
-            "Prepared demand letters, statements of claim, and objections in court disputes over unfulfilled contractual obligations",
-            "Conducted comparative legal analysis of Georgian and Azerbaijani labor legislation",
-            "Advised on the concept of an authorization matrix for the Legal Department and contributed to drafting corporate protocols"
+            "Drafted, reviewed, and supported negotiations on 20+ agreements, including international NDAs.",
+            "Prepared demand letters, statements of claim, and objections in court disputes.",
+            "Conducted comparative legal analysis of Georgian and Azerbaijani labor legislation.",
+            "Participated in drafting corporate documents such as an authorization matrix and corporate protocols."
           ]
         },
         {
-          "period": "October 2024 — March 2025",
+          "period": "October 2024 — January 2025",
           "title": "Volunteer",
           "org": "Femida Advocacy Module",
           "bullets": [
@@ -443,8 +466,8 @@ window.SITE_CONTENT = {
           "title": "Volunteer",
           "org": "Baku Court on Grave Crimes",
           "bullets": [
-            "Observed judges during complex criminal proceedings, gaining practical insight into the application of the Criminal Procedure Code.",
-            "Conducted legal research and reviewed case materials in support of court documentation."
+            "Observed court hearings and judges during complex criminal proceedings, gaining practical insight into the Criminal Procedure Code.",
+            "Conducted legal research and participated in preparing court documentation."
           ]
         }
       ]
@@ -454,19 +477,19 @@ window.SITE_CONTENT = {
       "title": "Education",
       "items": [
         {
+          "period": "2026 — Present",
+          "title": "LL.M. (Information Law)",
+          "org": "Baku State University",
+          "bullets": [
+            "Specializing in Information Law while deepening my expertise at the intersection of law, digital regulation, and Legal Tech."
+          ]
+        },
+        {
           "period": "2022 — 2026",
           "title": "LL.B. (Law)",
           "org": "Baku State University",
           "bullets": [
-            "Completed a comprehensive legal education with a focus on legal research, analytical thinking, and practical application of law, while developing a strong interest in Legal Tech and information law."
-          ]
-        },
-        {
-          "period": "2026 — Present",
-          "title": "LL.M. (İnformation Law)",
-          "org": "Baku State University",
-          "bullets": [
-            "Aiming to specialize in Information Law while deepening my expertise at the intersection of law and technology."
+            "Completed a comprehensive legal education with a focus on legal research, analytical thinking, and practical application of law, while developing Legal Tech projects."
           ]
         }
       ]
@@ -478,20 +501,21 @@ window.SITE_CONTENT = {
         {
           "title": "Legal Skills",
           "items": [
-            "Legal Research",
-            "Legal Drafting",
+            "Legal Research & Writing",
             "Contract Law",
-            "Legal Writing"
+            "Procedural Drafting",
+            "Legal Databases",
+            "e-Court (Elektron Məhkəmə)"
           ]
         },
         {
-          "title": "Legal Tech & Tools",
+          "title": "Technical & Legal Tech",
           "items": [
-            "Legal Tech",
-            "Generative AI Tools",
             "Python",
-            "Legal Data Analysis",
-            "MS Office"
+            "AI-assisted Software Development",
+            "AI Tools & Prompt Engineering",
+            "Legal Tech Systems",
+            "MS Word, Excel, PowerPoint"
           ]
         },
         {
@@ -512,7 +536,7 @@ window.SITE_CONTENT = {
         },
         {
           "name": "English",
-          "level": "C1 (Listening: C2)"
+          "level": "C1 (EF SET · 70/100)"
         },
         {
           "name": "Turkish",
@@ -534,43 +558,43 @@ window.SITE_CONTENT = {
       "open": "View certificate",
       "items": [
         {
-          "seal": "YALE",
-          "title": "American Contract Law I",
-          "issuer": "Yale University · Coursera · June 2026",
-          "description": "Studied core principles of contract law under U.S. common law (offer, acceptance, consideration, and remedies for breach).",
-          "link": "https://www.coursera.org/account/accomplishments/verify/CRNME1E4ZMTM",
+          "seal": "CoE",
+          "title": "Artificial Intelligence and Human Rights",
+          "issuer": "Council of Europe (HELP) · December 2026",
+          "description": "Completed the Council of Europe HELP online course covering AI and human rights, European legal frameworks, risk assessment, and personal data protection.",
+          "link": "https://help.elearning.ext.coe.int/admin/tool/certificate/index.php?code=5311226282RF",
           "file": ""
         },
         {
-          "seal": "EF SET",
-          "title": "EF SET English Certificate",
-          "issuer": "EF SET · June 27, 2026",
-          "description": "Achieved a score of 70/100 on the EF SET English test, corresponding to the C1 (Advanced) level.",
-          "link": "https://cert.efset.org/JV3Aq8",
+          "seal": "VAND",
+          "title": "Generative AI for Legal Services Primer",
+          "issuer": "Vanderbilt University (Coursera) · November 2026",
+          "description": "Completed the course on generative AI in legal services, prompt engineering, legal research and writing, and ethical and confidentiality risks.",
+          "link": "https://coursera.org/verify/0R985UCQ442X",
           "file": ""
         },
         {
           "seal": "ADY",
           "title": "Summer Internship Program in the Legal Department",
-          "issuer": "Azerbaijan Railways · September 11, 2026",
+          "issuer": "Azerbaijan Railways · September 2026",
           "description": "Awarded for successful activity within the Summer Internship Program in the Legal Department of Azerbaijan Railways.",
           "link": "",
           "file": "ADY_sertifikat.pdf"
         },
         {
-          "seal": "VAND",
-          "title": "Generative AI for Legal Services Primer",
-          "issuer": "Vanderbilt University (Coursera) · November 25, 2026",
-          "description": "Successfully completed the online course \"Generative AI for Legal Services Primer,\" authorized by Vanderbilt University and offered through Coursera.",
-          "link": "https://coursera.org/verify/0R985UCQ442X",
+          "seal": "EF SET",
+          "title": "EF SET English Certificate",
+          "issuer": "EF SET · June 2026",
+          "description": "Achieved a score of 70/100 on the EF SET English test, corresponding to the C1 (Advanced) level.",
+          "link": "https://cert.efset.org/JV3Aq8",
           "file": ""
         },
         {
-          "seal": "CoE",
-          "title": "Artificial Intelligence and Human Rights",
-          "issuer": "Council of Europe HELP Programme · December 1, 2026",
-          "description": "Successfully completed the 6-hour online self-learning course \"Artificial Intelligence and Human Rights\" on the Council of Europe HELP eLearning Platform.",
-          "link": "https://help.elearning.ext.coe.int/admin/tool/certificate/index.php?code=5311226282RF",
+          "seal": "YALE",
+          "title": "American Contract Law I",
+          "issuer": "Yale University (Coursera) · June 2026",
+          "description": "Studied core principles of contract formation, offer and acceptance, consideration, and the doctrine of promissory estoppel.",
+          "link": "https://www.coursera.org/account/accomplishments/verify/CRNME1E4ZMTM",
           "file": ""
         }
       ]
