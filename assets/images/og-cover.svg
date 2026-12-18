@@ -1,7 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#10182B"/>
-  <circle cx="1080" cy="120" r="90" fill="none" stroke="#A9825A" stroke-width="1.5" opacity="0.5"/>
-  <text x="90" y="330" font-family="Georgia, serif" font-size="76" font-weight="600" fill="#F7F5F1">Rəfael Fərzəliyev</text>
-  <text x="90" y="390" font-family="IBM Plex Mono, monospace" font-size="24" letter-spacing="2" fill="#A9825A">HÜQUQ MƏZUNU — LEGAL TECH</text>
-  <text x="90" y="440" font-family="IBM Plex Mono, monospace" font-size="20" fill="#9199B5">Bakı, Azərbaycan</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080C16"/>
+      <stop offset="55%" stop-color="#0E1528"/>
+      <stop offset="100%" stop-color="#141F3B"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C9A76C"/>
+      <stop offset="100%" stop-color="#E2C896"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(242,239,233,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect x="44" y="44" width="1112" height="542" fill="none" stroke="rgba(201,167,108,0.28)" stroke-width="1.5"/>
+  <rect x="54" y="54" width="1092" height="522" fill="none" stroke="rgba(242,239,233,0.08)" stroke-width="1"/>
+
+  <rect x="96" y="102" width="76" height="76" rx="16" fill="#0F1627" stroke="url(#gold)" stroke-width="1.8"/>
+  <text x="134" y="150" font-family="Georgia, serif" font-size="31" font-weight="600" fill="#F2EFE9" text-anchor="middle" letter-spacing="1.5">RF</text>
+
+  <line x1="96" y1="242" x2="156" y2="242" stroke="#C9A76C" stroke-width="2"/>
+  <text x="174" y="248" font-family="monospace" font-size="19" fill="#C9A76C" letter-spacing="3">BAKU, AZERBAIJAN · LL.M. IN INFORMATION LAW</text>
+
+  <text x="96" y="346" font-family="Georgia, serif" font-size="78" font-weight="600" fill="#F2EFE9" letter-spacing="-1.5">Rəfael</text>
+  <text x="96" y="432" font-family="Georgia, serif" font-size="78" font-style="italic" font-weight="500" fill="url(#gold)" letter-spacing="-1.5">Fərzəliyev</text>
+
+  <text x="96" y="502" font-family="sans-serif" font-size="25" fill="#A9B1C4" letter-spacing="0.4">Lawyer · Corporate &amp; Litigation Drafting · Local-First Legal Tech</text>
+  <text x="1104" y="542" font-family="monospace" font-size="16" fill="#7C869E" text-anchor="end" letter-spacing="2">rafaelfarzaliyev.github.io/portfolio</text>
 </svg>

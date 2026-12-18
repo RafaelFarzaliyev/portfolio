@@ -1,3 +1,5 @@
+/* Rəfael Fərzəliyev — Project Detail Page Controller (rebuilt from scratch) */
+
 (function () {
   "use strict";
 
@@ -25,7 +27,17 @@
     return /^(https?:|mailto:|tel:)/i.test(cleaned);
   }
 
-  /* ---------------- Theme toggle ---------------- */
+  function resolvePath(obj, path) {
+    var parts = String(path || "").replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean);
+    var cur = obj;
+    for (var i = 0; i < parts.length; i++) {
+      if (cur == null) return undefined;
+      cur = cur[parts[i]];
+    }
+    return cur;
+  }
+
+  /* ---------------- Theme Toggle ---------------- */
   var themeToggle = document.getElementById("theme-toggle");
 
   function applyTheme(theme) {
@@ -60,16 +72,6 @@
 
   /* ---------------- Render Project Detail ---------------- */
   var langButtons = document.querySelectorAll(".lang-btn");
-
-  function resolvePath(obj, path) {
-    var parts = path.replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean);
-    var current = obj;
-    for (var i = 0; i < parts.length; i++) {
-      if (current == null) return undefined;
-      current = current[parts[i]];
-    }
-    return current;
-  }
 
   function applyLanguage(lang) {
     var site = window.SITE_CONTENT && window.SITE_CONTENT[lang];
@@ -196,8 +198,7 @@
     }
 
     langButtons.forEach(function (btn) {
-      var isActive = btn.getAttribute("data-lang") === lang;
-      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
     });
   }
 
@@ -219,7 +220,7 @@
     });
   });
 
-  /* ---------------- Mobile navigation ---------------- */
+  /* ---------------- Mobile Navigation ---------------- */
   var menuToggle = document.getElementById("menu-toggle");
   var mobileNav = document.getElementById("mobile-nav");
   var siteHeader = document.querySelector(".site-header");
@@ -251,13 +252,27 @@
     });
   }
 
-  /* ---------------- Header elevation on scroll ---------------- */
-  if (siteHeader) {
-    window.addEventListener("scroll", function () {
-      var y = window.scrollY || window.pageYOffset || 0;
+  /* ---------------- Scroll Progress & Header ---------------- */
+  var scrollProgress = document.getElementById("scroll-progress");
+  var ticking = false;
+  function updateScroll() {
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset || 0;
+    var docH = root.scrollHeight - window.innerHeight;
+    if (scrollProgress && docH > 0) {
+      scrollProgress.style.transform = "scaleX(" + Math.min(1, Math.max(0, y / docH)) + ")";
+    }
+    if (siteHeader) {
       siteHeader.classList.toggle("is-scrolled", y > 16);
-    }, { passive: true });
+    }
   }
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateScroll);
+    }
+  }, { passive: true });
+  updateScroll();
 
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
